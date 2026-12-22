@@ -83,6 +83,13 @@ make workflow            # Run all workflows
 
 ℹ️ Requires act for local workflow simulation and cargo-tarpaulin for coverage.
 
+## QuantStratum
+
+market-maker-rs is maintained by [QuantStratum](https://quantstratum.com/en), which builds exchange and trading software. See its [open source projects](https://quantstratum.com/en/open-source).
+
+- [MatchBook demo](https://matchbook.quantstratum.com): a live order book on Solana devnet where the market makers quote with models from this crate.
+- [Xynthex](https://xynthex.quantstratum.com): a deterministic exchange simulator whose baseline agents use strategies from this crate.
+
 ## Contribution and Contact
 
 We welcome contributions to this project! If you would like to contribute, please follow these steps:
