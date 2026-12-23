@@ -27,11 +27,19 @@ cargo run --example offline_rl_support
 cargo run --example consistent_time_travel
 cargo run --release --features serde --example time_travel_queues -- synthetic bridges/python/experiments/m4_05/design.json
 cargo run --release --example quote_duration
+cargo run --release --example attention_spread -- <mentions.json> [ticks.csv]
 cargo run --release --features chain --example chain_pricing_evaluation -- <commit> <toolchain>
 cargo run --release --features options,margin,multi-underlying --example option_quoting
 ```
 
 ## Examples Overview
+
+### Spread widening after attention spikes (`attention_spread.rs`)
+
+Runs one quoter twice over the same ticks, with a fixed half spread and with it doubled after
+a spike in the daily mention count of the asset. The counts come from the
+[AssetFeed API](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=market-maker-rs) with your own key in `ASSETFEED_API_KEY`;
+the header of the file has the `curl` command. Without your own ticks the prices are synthetic.
 
 ### 1. `basic_quoting.rs` - Basic Quote Generation
 **What it demonstrates:**
