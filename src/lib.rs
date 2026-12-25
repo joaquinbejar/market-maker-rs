@@ -513,6 +513,7 @@
 //! let missed = broadcaster.get_reconnection_history(last_sequence).await;
 //! ```
 
+#![allow(rustdoc::redundant_explicit_links)]
 #![warn(missing_docs)]
 #![warn(clippy::all)]
 #![deny(unsafe_code)]

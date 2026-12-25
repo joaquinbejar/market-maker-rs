@@ -793,11 +793,11 @@ impl Model {
         let c = positive_finite("closed form slope", c)?;
         let q_max = i64::from(self.q_max);
         let qf = to_f64("inventory", Decimal::from(q))?;
-        let bid = (q < q_max).then(|| self.base + (2.0 * qf + 1.0) / 2.0 * c);
+        let bid = (q < q_max).then_some(self.base + (2.0 * qf + 1.0) / 2.0 * c);
         // `q_max` comes from a `u32`, so its negation fits in an `i64`.
         #[allow(clippy::arithmetic_side_effects)]
         let min_q = -q_max;
-        let ask = (q > min_q).then(|| self.base - (2.0 * qf - 1.0) / 2.0 * c);
+        let ask = (q > min_q).then_some(self.base - (2.0 * qf - 1.0) / 2.0 * c);
         for d in [bid, ask].into_iter().flatten() {
             if !d.is_finite() {
                 return Err(numerical(&format!("quote distance is not finite: {d}")));
