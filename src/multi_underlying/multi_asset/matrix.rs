@@ -176,7 +176,7 @@ impl Matrix {
                 band_floor * largest
             )));
         }
-        let clipped = (lowest < floor * largest).then(|| Clipped {
+        let clipped = (lowest < floor * largest).then_some(Clipped {
             eigenvalue: lowest / largest,
             floor,
             band: band_floor,
